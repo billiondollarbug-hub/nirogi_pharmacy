@@ -20,7 +20,7 @@ export async function POST(request) {
       );
     }
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: `Nirogi Website <${process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev'}>`,
       to: [salesEmail],
       replyTo: email,
@@ -33,6 +33,15 @@ export async function POST(request) {
         <p><strong>Message:</strong> ${message || '(No additional message)'}</p>
       `,
     });
+
+    // Resend returns failures (bad key, unverified sender) instead of throwing them.
+    if (error) {
+      console.error('Resend rejected the email:', error);
+      return Response.json(
+        { error: 'We could not send your enquiry. Please try again in a few minutes.' },
+        { status: 502 }
+      );
+    }
 
     return Response.json({ success: true });
   } catch (error) {

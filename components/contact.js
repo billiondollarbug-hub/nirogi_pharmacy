@@ -4,12 +4,14 @@ import { useState } from 'react';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
+  const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
     setSending(true);
     setStatus('');
+    setFailed(false);
 
     const data = new FormData(event.currentTarget);
     const body = {
@@ -32,9 +34,11 @@ export default function Contact() {
         setStatus('Thank you! Your enquiry has been sent. We will get back to you soon.');
         event.target.reset();
       } else {
+        setFailed(true);
         setStatus(result.error || 'Something went wrong. Please try again.');
       }
     } catch {
+      setFailed(true);
       setStatus('Could not send your message. Please check your connection and try again.');
     } finally {
       setSending(false);
@@ -71,7 +75,7 @@ export default function Contact() {
 <button className="btn" type="submit" disabled={sending}>
   {sending ? 'Sending...' : 'Book a demo'} <span>→</span>
 </button>
-<div className="form-status" role="status" aria-live="polite">{status}</div>
+<div className={failed ? 'form-status error' : 'form-status'} role="status" aria-live="polite">{status}</div>
 </form>
   );
 }
