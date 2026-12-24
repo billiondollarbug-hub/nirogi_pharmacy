@@ -7,10 +7,10 @@ export default function Footer() {
 <img src="/logo.png" alt="Nirogi" width="600" height="222" />
 </a>
 <div className="footer-links">
+<a href="https://inocyte.com/">About Us</a>
 <a href="#features">Features</a>
 <a href="#workflow">How it works</a>
 <a href="#pricing">Pricing</a>
-<a href="https://inocyte.com/">About us</a>
 <a href="#demo">Contact</a>
 </div>
 <span>© 2026 Nirogi. All rights reserved.</span>
